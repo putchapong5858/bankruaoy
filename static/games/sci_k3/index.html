@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>บทเรียนคำศัพท์วิทยาศาสตร์ อนุบาล 3 · เรียนพิเศษบ้านครูอ้อย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#85B7EB;--l:#E6F1FB;--d:#0C447C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#F4F8FC;color:#1f2933;font-family:'Sarabun','TH Sarabun New',Tahoma,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h1{font-size:clamp(20px,4.6vw,30px);margin:0;color:#0C447C;line-height:1.2;flex:1}
+.brand{font-size:14px;color:#5b6b7b}
+.back{border:2px solid #9DC3E6;background:#fff;color:#0C447C;border-radius:14px;padding:6px 14px;font-size:18px;font-weight:700}
+.note{background:#FFF7E0;border:1.5px solid #F2C94C;color:#6b4d00;border-radius:12px;padding:8px 12px;font-size:15px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{background:#fff;border:3px solid var(--b);border-radius:18px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.tile img{width:100%;aspect-ratio:2/1;object-fit:contain;border-radius:10px;background:#fff}
+.tile .n{font-size:15px;color:var(--d);font-weight:700}
+.tile .t{font-size:19px;font-weight:700;color:#1f2933;line-height:1.2}
+.tile .s{font-size:15px;color:#6b7785}
+.stars{color:#F2A900;letter-spacing:1px;font-size:16px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.mode{background:#fff;border:3px solid var(--b);border-radius:22px;padding:18px;text-align:left}
+.mode .ic{font-size:44px;line-height:1}
+.mode .t{font-size:24px;font-weight:700;color:var(--d);margin-top:6px}
+.mode .s{font-size:16px;color:#5b6b7b}
+.ubar{background:var(--l);border-left:8px solid var(--b);color:var(--d);border-radius:0 14px 14px 0;padding:8px 14px;font-size:clamp(19px,4vw,26px);font-weight:700}
+.ubar small{font-weight:400;font-size:15px;color:#5b6b7b;margin-left:6px}
+/* flashcard */
+.fc{max-width:620px;margin:12px auto 0}
+.card{background:#fff;border:5px solid var(--b);border-radius:24px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;position:relative;cursor:pointer;user-select:none}
+.card img{width:100%;max-width:520px;aspect-ratio:2/1;object-fit:contain}
+.card .hint{font-size:16px;color:#8a96a3;margin-top:6px}
+.card .w{font-size:clamp(44px,12vw,78px);font-weight:700;line-height:1.25;color:#111}
+.card .say{font-size:20px;color:#5b6b7b}
+.card .sent{font-size:22px;text-align:center;margin-top:8px;line-height:1.35}
+.card .tier{position:absolute;top:10px;right:14px;font-size:15px;color:var(--d);background:var(--l);border-radius:10px;padding:2px 10px}
+.think{background:var(--l);color:var(--d);border-radius:16px;padding:10px 14px;font-size:19px;margin-top:10px;width:100%}
+.think .ans{margin-top:4px;font-weight:700}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.btn{border:none;border-radius:18px;padding:12px 22px;font-size:20px;font-weight:700;background:var(--b);color:#fff;min-width:64px}
+.btn.alt{background:#fff;color:var(--d);border:3px solid var(--b)}
+.btn.big{font-size:24px;padding:14px 28px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:#d5dde6;display:inline-block}
+.dots i.on{background:var(--b)}
+/* games */
+.q{font-size:clamp(21px,4.6vw,28px);font-weight:700;text-align:center;margin:10px 0 4px;line-height:1.35}
+.qk{display:block;text-align:center;font-size:15px;color:var(--d)}
+.pp{display:flex;justify-content:center;margin:6px 0}
+.pp img{width:min(320px,80vw);aspect-ratio:240/110;object-fit:contain;background:var(--l);border-radius:16px;border:2px solid var(--b)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.opts.wide .op img{aspect-ratio:2/1}
+.opts.two{grid-template-columns:repeat(2,1fr);max-width:640px;margin-left:auto;margin-right:auto}
+.op{background:#fff;border:4px solid #d5dde6;border-radius:20px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .12s}
+.op img{width:100%;aspect-ratio:3/2;object-fit:contain}
+.op .cap{font-size:18px;font-weight:700;color:#334}
+.op.ok{border-color:#27ae60;background:#EAF7EF;transform:scale(1.04)}
+.op.no{border-color:#e74c3c;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.score{font-size:18px;text-align:center;color:#5b6b7b;margin-top:6px}
+.fb{min-height:36px;text-align:center;font-size:24px;font-weight:700;margin-top:8px}
+.fb.good{color:#1e8449}.fb.bad{color:#c0392b}
+.end{background:#fff;border:4px solid var(--b);border-radius:24px;padding:24px;text-align:center;margin-top:16px}
+.end .st{font-size:64px;color:#F2A900;letter-spacing:4px}
+.end .t{font-size:28px;font-weight:700;color:var(--d)}
+footer{text-align:center;color:#8a96a3;font-size:13px;margin-top:26px}
+@media(max-width:600px){.opts.wide{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}.opts.wide .op img{aspect-ratio:2/1}.opts{gap:8px}.op{border-width:3px;border-radius:14px;padding:4px}.op .cap{font-size:15px}.card{min-height:300px}}
+@media (prefers-reduced-motion: reduce){.op{transition:none}.op.no{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app" aria-live="polite"></div>
+<footer>เรียนพิเศษบ้านครูอ้อย · บทเรียนคำศัพท์วิทยาศาสตร์ อนุบาล 3 (เตรียมสอบ Gifted) · ห้ามเผยแพร่ต่อบุคคลภายนอก</footer>
+<script src="menu.js"></script>
+<script>
+var app = document.getElementById('app');
+var LET = ['ก', 'ข', 'ค'];
+var store = {
+  get: function (k) { try { return JSON.parse(localStorage.getItem('sciK3:' + k) || 'null'); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem('sciK3:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function starStr(n) { return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n); }
+function setColor(u) { var r = document.documentElement.style; r.setProperty('--b', u.b); r.setProperty('--l', u.l); r.setProperty('--d', u.d); }
+
+/* ---------- เสียงอ่าน ---------- */
+var voice = null, hasThai = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) { hasThai = false; return; }
+  var vs = speechSynthesis.getVoices();
+  if (!vs.length) return;
+  voice = vs.filter(function (v) { return /^th/i.test(v.lang); })[0] || null;
+  hasThai = !!voice;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(parts) {
+  if (!('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  (Array.isArray(parts) ? parts : [parts]).forEach(function (t) {
+    if (!t) return;
+    var u = new SpeechSynthesisUtterance(String(t).replace(/[★?]/g, ''));
+    u.lang = 'th-TH'; u.rate = 0.85;
+    try { if (voice) u.voice = voice; } catch (e) {}
+    speechSynthesis.speak(u);
+  });
+}
+function voiceNote() {
+  return hasThai === false ? '<div class="note">เครื่องนี้ยังไม่มีเสียงอ่านภาษาไทย ผู้ปกครองช่วยอ่านให้ฟังได้ หรือเปิดด้วยเบราว์เซอร์ Chrome / Edge / Safari บนมือถือ</div>' : '';
+}
+
+/* ---------- โหลดข้อมูลรายตอน ---------- */
+function loadUnit(no, cb) {
+  if (window.SCI_UNITS && window.SCI_UNITS[no]) return cb(window.SCI_UNITS[no]);
+  app.innerHTML = '<p class="q">กำลังโหลด...</p>';
+  var s = document.createElement('script');
+  s.src = 'units/u' + (no < 10 ? '0' : '') + no + '.js';
+  s.onload = function () { cb(window.SCI_UNITS[no]); };
+  s.onerror = function () { app.innerHTML = '<p class="q">โหลดไม่สำเร็จ ลองใหม่อีกครั้ง</p>'; };
+  document.body.appendChild(s);
+}
+
+/* ---------- หน้าแรก ---------- */
+function home() {
+  setColor({ b: '#85B7EB', l: '#E6F1FB', d: '#0C447C' });
+  try { speechSynthesis.cancel(); } catch (e) {}
+  var h = '<div class="top"><h1>คำศัพท์วิทยาศาสตร์ อนุบาล 3</h1><span class="brand">เรียนพิเศษบ้านครูอ้อย</span></div>' +
+    '<p style="margin:0 0 10px;font-size:17px;color:#5b6b7b">เลือกตอนที่จะเรียน แต่ละตอนมี บัตรคำมีเสียง · เกมฟังแล้วแตะภาพ · เกมฝึกคิด</p><div class="grid">';
+  SCI_MENU.forEach(function (u) {
+    var p = store.get('u' + u.no) || {};
+    var st = (p.listen || 0) + (p.think || 0);
+    h += '<button class="tile" style="--b:' + u.b + ';--l:' + u.l + ';--d:' + u.d + '" data-u="' + u.no + '" aria-label="ตอนที่ ' + u.no + ' ' + esc(u.name) + '">' +
+      '<img src="' + u.cover + '" alt=""><span class="n">ตอนที่ ' + u.no + ' · ' + u.n + ' คำ</span><span class="t">' + esc(u.name) + '</span>' +
+      '<span class="s">' + esc(u.en) + '</span><span class="stars" aria-label="ได้ ' + st + ' ดาว จาก 6">' + starStr(Math.min(3, p.listen || 0)) + ' ' + starStr(Math.min(3, p.think || 0)) + '</span></button>';
+  });
+  app.innerHTML = h + '</div>';
+  app.querySelectorAll('.tile').forEach(function (b) { b.onclick = function () { loadUnit(+b.dataset.u, unitPage); }; });
+  window.scrollTo(0, 0);
+}
+
+function header(u, title) {
+  return '<div class="top"><button class="back" id="bk">← กลับ</button><h1>' + esc(title) + '</h1></div>' +
+    '<div class="ubar">ตอนที่ ' + u.no + ' · ' + esc(u.name) + '<small>' + esc(u.en) + '</small></div>';
+}
+
+function unitPage(u) {
+  setColor(u);
+  try { speechSynthesis.cancel(); } catch (e) {}
+  var p = store.get('u' + u.no) || {};
+  app.innerHTML = header(u, 'เลือกกิจกรรม') + voiceNote() + '<div class="modes">' +
+    '<button class="mode" id="m1"><div class="ic">📖</div><div class="t">เรียนบัตรคำ</div><div class="s">ดูภาพ พลิกบัตร ฟังเสียงอ่าน ' + u.words.length + ' คำ</div></button>' +
+    '<button class="mode" id="m2"><div class="ic">👂</div><div class="t">ฟังแล้วแตะภาพ</div><div class="s">ฟังคำศัพท์ แล้วแตะภาพที่ถูกต้อง <span class="stars">' + starStr(p.listen || 0) + '</span></div></button>' +
+    '<button class="mode" id="m3"><div class="ic">🧠</div><div class="t">ฝึกคิดแบบข้อสอบ</div><div class="s">หาภาพไม่เข้าพวก คิดเชื่อมโยง เหตุและผล <span class="stars">' + starStr(p.think || 0) + '</span></div></button></div>';
+  document.getElementById('bk').onclick = home;
+  document.getElementById('m1').onclick = function () { learn(u, 0); };
+  document.getElementById('m2').onclick = function () { listen(u); };
+  document.getElementById('m3').onclick = function () { thinkGame(u); };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 1. บัตรคำ ---------- */
+function learn(u, i) {
+  var w = u.words[i], flipped = false;
+  function draw() {
+    var dots = u.words.map(function (_, k) { return '<i class="' + (k === i ? 'on' : '') + '"></i>'; }).join('');
+    var face = !flipped ?
+      '<img src="' + w.img + '" alt="ภาพคำศัพท์"><div class="hint">นี่คืออะไรนะ? แตะบัตรเพื่อพลิก</div>' :
+      '<span class="tier">' + (w.tier === 1 ? '★ คำหลัก' : '★★ คำท้าทาย') + '</span><div class="w">' + esc(w.word) + '</div><div class="say">อ่านว่า ' + esc(w.say) + '</div>' +
+      '<div class="sent">' + esc(w.sent) + '</div><div class="think" id="th"><b>ชวนคิด:</b> ' + esc(w.q) + '? <div class="ans" id="ans" hidden>ตอบ: ' + esc(w.a) + '</div></div>';
+    app.innerHTML = header(u, 'เรียนบัตรคำ') + voiceNote() + '<div class="fc"><div class="card" id="cd" role="button" tabindex="0" aria-label="พลิกบัตร">' + face + '</div>' +
+      '<div class="row"><button class="btn alt" id="pv" aria-label="คำก่อนหน้า">◀</button><button class="btn" id="fl">' + (flipped ? 'ดูภาพ' : 'พลิกบัตร') + '</button>' +
+      '<button class="btn alt" id="sp" aria-label="ฟังเสียง">🔊 ฟัง</button>' + (flipped ? '<button class="btn alt" id="sa">เฉลยชวนคิด</button>' : '') +
+      '<button class="btn alt" id="nx" aria-label="คำถัดไป">▶</button></div><div class="dots">' + dots + '</div>' +
+      '<p class="score">คำที่ ' + (i + 1) + ' / ' + u.words.length + '</p></div>';
+    document.getElementById('bk').onclick = function () { unitPage(u); };
+    var cd = document.getElementById('cd');
+    function flip() { flipped = !flipped; draw(); if (flipped) say([w.word, w.sent]); }
+    cd.onclick = flip; cd.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+    document.getElementById('fl').onclick = function (e) { e.stopPropagation(); flip(); };
+    document.getElementById('sp').onclick = function () { say(flipped ? [w.word, w.sent, 'ชวนคิด ' + w.q] : ['นี่คืออะไร']); };
+    var sa = document.getElementById('sa');
+    if (sa) sa.onclick = function () { document.getElementById('ans').hidden = false; say('ตอบ ' + w.a); };
+    document.getElementById('pv').onclick = function () { learn(u, (i - 1 + u.words.length) % u.words.length); };
+    document.getElementById('nx').onclick = function () { learn(u, (i + 1) % u.words.length); };
+  }
+  draw();
+}
+
+/* ---------- 2. ฟังแล้วแตะภาพ ---------- */
+function listen(u) {
+  var order = shuffle(u.words).slice(0, Math.min(10, u.words.length)), k = 0, right = 0, tried = false;
+  function round() {
+    if (k >= order.length) return finish(u, 'listen', right, order.length, function () { listen(u); });
+    var w = order[k];
+    var others = shuffle(u.words.filter(function (x) { return x !== w && w.avoid.indexOf(x.word) < 0; }));
+    others = others.filter(function (x, i) { return others.slice(0, i).every(function (y) { return x.avoid.indexOf(y.word) < 0; }); }).slice(0, 2);
+    if (others.length < 2) others = others.concat(shuffle(u.extras || []).slice(0, 2 - others.length));
+    var opts = shuffle([w].concat(others)); tried = false;
+    app.innerHTML = header(u, 'ฟังแล้วแตะภาพ') + voiceNote() +
+      '<p class="q">แตะภาพของคำว่า “' + esc(w.word) + '”</p><div class="row"><button class="btn alt" id="sp">🔊 ฟังอีกครั้ง</button></div>' +
+      '<div class="opts wide">' + opts.map(function (o, j) { return '<button class="op" data-j="' + j + '" aria-label="ภาพตัวเลือก ' + LET[j] + '"><img src="' + o.img + '" alt=""></button>'; }).join('') + '</div>' +
+      '<div class="fb" id="fb" aria-live="polite" aria-atomic="true"></div><p class="score">ข้อ ' + (k + 1) + ' / ' + order.length + ' · ถูก ' + right + '</p>';
+    document.getElementById('bk').onclick = function () { unitPage(u); };
+    document.getElementById('sp').onclick = function () { say(w.word); };
+    say(['แตะภาพ', w.word]);
+    app.querySelectorAll('.op').forEach(function (b) {
+      b.onclick = function () {
+        var o = opts[+b.dataset.j], fb = document.getElementById('fb');
+        if (o === w) {
+          if (!tried) right++;
+          b.classList.add('ok'); fb.className = 'fb good'; fb.textContent = 'เก่งมาก! ' + w.word;
+          say(['เก่งมาก', w.sent]);
+          app.querySelectorAll('.op').forEach(function (x) { x.disabled = true; });
+          setTimeout(function () { k++; round(); }, 2300);
+        } else {
+          tried = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+          fb.className = 'fb bad'; fb.textContent = 'ยังไม่ใช่ ลองใหม่นะ'; say(['ยังไม่ใช่', o.word]);
+        }
+      };
+    });
+  }
+  round();
+}
+
+/* ---------- 3. ฝึกคิด ---------- */
+function thinkGame(u) {
+  var items = u.items, k = 0, right = 0, tried = false;
+  function round() {
+    if (k >= items.length) return finish(u, 'think', right, items.length, function () { thinkGame(u); });
+    var it = items[k]; tried = false;
+    app.innerHTML = header(u, 'ฝึกคิดแบบข้อสอบ') + voiceNote() +
+      '<span class="qk">' + esc(it.kind) + '</span><p class="q">' + esc(it.prompt) + '</p>' +
+      (it.ppic ? '<div class="pp"><img src="' + it.ppic + '" alt="ภาพโจทย์"></div>' : '') +
+      '<div class="row"><button class="btn alt" id="sp">🔊 ฟังโจทย์</button></div>' +
+      '<div class="opts' + (it.opts.length === 2 ? ' two' : '') + '">' + it.opts.map(function (o, j) {
+        return '<button class="op" data-j="' + j + '" aria-label="ตัวเลือก ' + LET[j] + (o.cap ? ' ' + esc(o.cap) : '') + '"><img src="' + o.img + '" alt="">' + (o.cap ? '<span class="cap">' + esc(o.cap) + '</span>' : '') + '</button>';
+      }).join('') + '</div><div class="fb" id="fb" aria-live="polite" aria-atomic="true"></div><p class="score">ข้อ ' + (k + 1) + ' / ' + items.length + ' · ถูก ' + right + '</p>';
+    document.getElementById('bk').onclick = function () { unitPage(u); };
+    document.getElementById('sp').onclick = function () { say(it.prompt); };
+    say(it.prompt);
+    app.querySelectorAll('.op').forEach(function (b) {
+      b.onclick = function () {
+        var j = +b.dataset.j, fb = document.getElementById('fb');
+        if (j === it.ans) {
+          if (!tried) right++;
+          b.classList.add('ok'); fb.className = 'fb good'; fb.textContent = 'ถูกต้อง เก่งมาก!'; say('ถูกต้อง เก่งมาก');
+          app.querySelectorAll('.op').forEach(function (x) { x.disabled = true; });
+          setTimeout(function () { k++; round(); }, 1800);
+        } else {
+          tried = true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+          fb.className = 'fb bad'; fb.textContent = 'ลองคิดอีกครั้งนะ'; say('ลองคิดอีกครั้งนะ');
+        }
+      };
+    });
+  }
+  round();
+}
+
+function finish(u, key, right, total, again) {
+  var pct = right / total, st = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : 1;
+  var p = store.get('u' + u.no) || {}; p[key] = Math.max(p[key] || 0, st); store.set('u' + u.no, p);
+  app.innerHTML = header(u, key === 'listen' ? 'ฟังแล้วแตะภาพ' : 'ฝึกคิดแบบข้อสอบ') +
+    '<div class="end"><div class="st" aria-label="ได้ ' + st + ' ดาว">' + starStr(st) + '</div><div class="t">ตอบถูกครั้งแรก ' + right + ' จาก ' + total + ' ข้อ</div>' +
+    '<p style="font-size:19px">' + (st === 3 ? 'ยอดเยี่ยมมาก!' : st === 2 ? 'เก่งมาก ฝึกอีกนิดจะได้ 3 ดาว' : 'ไม่เป็นไรนะ ลองเรียนบัตรคำอีกรอบแล้วกลับมาเล่นใหม่') + '</p>' +
+    '<div class="row"><button class="btn big" id="ag">เล่นอีกครั้ง</button><button class="btn big alt" id="mn">กลับไปเลือกกิจกรรม</button></div></div>';
+  say(st === 3 ? 'ยอดเยี่ยมมาก ได้สามดาว' : st === 2 ? 'เก่งมาก ได้สองดาว' : 'ได้หนึ่งดาว ลองใหม่อีกครั้งนะ');
+  document.getElementById('bk').onclick = function () { unitPage(u); };
+  document.getElementById('ag').onclick = again;
+  document.getElementById('mn').onclick = function () { unitPage(u); };
+}
+
+var q = location.hash.match(/u=(\d+)/);
+if (q && SCI_MENU.some(function (m) { return m.no === +q[1]; })) loadUnit(+q[1], unitPage); else home();
+</script>
+</body>
+</html>
