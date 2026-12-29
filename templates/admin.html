@@ -383,45 +383,64 @@
       </form>
     </details>
 
-    {% for g in quiz_subjects %}
-    <div class="subjbar" style="--c:{{ g.color }}">
-      <span>{{ g.icon }}</span> <b>{{ g.name }}</b>
-      <span class="n">{{ g.quizzes | length }} ชุด</span>
+    {# ── แยก 2 ชั้น: ระดับชั้น → รายวิชา ─────────────────────────────
+         ชุดที่ใช้ได้หลายชั้น (เช่น "อนุบาล 3 - ป.1") โผล่ในทุกชั้นที่ครอบคลุม
+         นับแบบเดียวกับที่ผู้ปกครองเห็น (quiz.level_matches) ── #}
+    {% if quizzes %}
+    <div class="hwlv qzlv" role="tablist" aria-label="ระดับชั้น">
+      {% for g in quiz_levels %}
+      <button type="button" class="hwlvbtn{{ ' empty' if not g.total }}" data-qzlv="{{ g.level }}">
+        {{ g.level }} <span class="n">{{ g.total }}</span>
+      </button>
+      {% endfor %}
     </div>
-    {% for qz in g.quizzes %}
-    <div class="row rowcard">
-      <div class="body">
-        {# วิชาอยู่บนแถบหัวกลุ่มแล้ว ไม่ต้องเขียนซ้ำท้ายชื่อชุด #}
-        <b>{{ qz.title }}</b>
-        <span>
-          {{ qz.level or 'ทุกระดับชั้น' }} · {{ qz.question_count }} ข้อ ·
-          {% if qz.status == 'published' %}<span class="tag green">เผยแพร่แล้ว</span>
-          {% elif qz.status == 'closed' %}<span class="tag grey">ปิดแล้ว</span>
-          {% else %}<span class="tag grey">ฉบับร่าง</span>{% endif %}
-          {% if qz.attempt_count %}
-            · เด็กทำแล้ว {{ qz.student_count }} คน / {{ qz.attempt_count }} รอบ
-            · เฉลี่ย <b>{{ qz.average_percent }}%</b>
-          {% endif %}
-        </span>
-        {% if qz.status == 'published' %}
-          {% if qz.audience %}
-          <span class="aud ok">👀 นักเรียนที่เห็นชุดนี้ {{ qz.audience }} คน</span>
-          {% else %}
-          <span class="aud warn">⚠ ยังไม่มีนักเรียนคนไหนเห็นชุดนี้ —
-            ไม่มีใครอยู่ระดับชั้น “{{ qz.level }}” กดจัดการข้อแล้วแก้ระดับชั้น</span>
-          {% endif %}
-        {% endif %}
+
+    {% for g in quiz_levels %}
+    <div class="qzlvbox" data-qzlvbox="{{ g.level }}" hidden>
+      {% for sj in g.subjects %}
+      <div class="subjbar" style="--c:{{ sj.color }}">
+        <span>{{ sj.icon }}</span> <b>{{ g.level }} · {{ sj.name }}</b>
+        <span class="n">{{ sj.quizzes | length }} ชุด</span>
       </div>
-      <a class="btn btn-primary btn-sm" href="/admin/quiz/{{ qz.id }}">จัดการข้อ</a>
-      <form method="post" action="/admin/quiz/{{ qz.id }}/delete" class="inline"
-            onsubmit="return confirm('ลบแบบฝึกหัด “{{ qz.title }}” ทั้งชุด?')">
-        <button class="btn btn-ghost btn-sm btn-del">ลบ</button>
-      </form>
+      {% for qz in sj.quizzes %}
+      <div class="row rowcard">
+        <div class="body">
+          {# วิชาอยู่บนแถบหัวกลุ่มแล้ว ไม่ต้องเขียนซ้ำท้ายชื่อชุด #}
+          <b>{{ qz.title }}</b>
+          <span>
+            {{ qz.level or 'ทุกระดับชั้น' }} · {{ qz.question_count }} ข้อ ·
+            {% if qz.status == 'published' %}<span class="tag green">เผยแพร่แล้ว</span>
+            {% elif qz.status == 'closed' %}<span class="tag grey">ปิดแล้ว</span>
+            {% else %}<span class="tag grey">ฉบับร่าง</span>{% endif %}
+            {% if qz.attempt_count %}
+              · เด็กทำแล้ว {{ qz.student_count }} คน / {{ qz.attempt_count }} รอบ
+              · เฉลี่ย <b>{{ qz.average_percent }}%</b>
+            {% endif %}
+          </span>
+          {% if qz.status == 'published' %}
+            {% if qz.audience %}
+            <span class="aud ok">👀 นักเรียนที่เห็นชุดนี้ {{ qz.audience }} คน</span>
+            {% else %}
+            <span class="aud warn">⚠ ยังไม่มีนักเรียนคนไหนเห็นชุดนี้ —
+              ไม่มีใครอยู่ระดับชั้น “{{ qz.level }}” กดจัดการข้อแล้วแก้ระดับชั้น</span>
+            {% endif %}
+          {% endif %}
+        </div>
+        <a class="btn btn-primary btn-sm" href="/admin/quiz/{{ qz.id }}">จัดการข้อ</a>
+        <form method="post" action="/admin/quiz/{{ qz.id }}/delete" class="inline"
+              onsubmit="return confirm('ลบแบบฝึกหัด “{{ qz.title }}” ทั้งชุด?')">
+          <button class="btn btn-ghost btn-sm btn-del">ลบ</button>
+        </form>
+      </div>
+      {% endfor %}
+      {% else %}
+      <p class="empty">ยังไม่มีแบบฝึกหัดชั้น {{ g.level }} — ตอนสร้างชุดใหม่ เลือกระดับชั้นนี้ หรือช่วงชั้นที่ครอบคลุม</p>
+      {% endfor %}
     </div>
     {% endfor %}
     {% else %}
     <p class="empty">ยังไม่มีแบบฝึกหัด</p>
-    {% endfor %}
+    {% endif %}
   </section>
 
   <!-- ══════ การบ้าน ══════ -->
@@ -801,6 +820,10 @@
 .hwsjbox .rowcard{border-left:5px solid var(--c)}
 .hwadd{margin:0 0 .6rem}
 .hwlvbox[hidden],.hwsjbox[hidden]{display:none}
+/* แบบฝึกหัดออนไลน์: แถบระดับชั้นใช้หน้าตาเดียวกับการบ้าน · ชั้นที่ยังไม่มีชุดทำสีจาง */
+.hwlvbtn.empty{opacity:.55}
+.hwlvbtn.empty.on{opacity:1}
+.qzlvbox[hidden]{display:none}
 
 .aud{display:inline-block;margin-top:.35rem;font-size:.82rem;font-weight:600;
       border-radius:999px;padding:.15rem .6rem}
@@ -853,6 +876,32 @@ document.querySelectorAll('input[name="is_hourly"]').forEach(function (box) {
   box.addEventListener('change', sync);
   sync();
 });
+</script>
+
+<script>
+/* แบบฝึกหัดออนไลน์: เลือกระดับชั้น · จำชั้นล่าสุดไว้ หลังบันทึก/ลบจะกลับมาที่ชั้นเดิม */
+(function () {
+  var btns = document.querySelectorAll('[data-qzlv]');
+  if (!btns.length) return;
+  function get(){ try { return localStorage.getItem('qzLevel') || ''; } catch (e) { return ''; } }
+  function put(v){ try { localStorage.setItem('qzLevel', v); } catch (e) {} }
+  function show(name) {
+    var ok = Array.prototype.some.call(btns, function (b) { return b.dataset.qzlv === name; });
+    if (!ok) {   /* ครั้งแรก: เปิดชั้นแรกที่มีชุดจริง */
+      var first = Array.prototype.find.call(btns, function (b) { return !b.classList.contains('empty'); });
+      name = (first || btns[0]).dataset.qzlv;
+    }
+    btns.forEach(function (b) {
+      var on = b.dataset.qzlv === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-qzlvbox]').forEach(function (d) { d.hidden = d.dataset.qzlvbox !== name; });
+    put(name);
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.qzlv); }); });
+  show(get());
+})();
 </script>
 
 <script>

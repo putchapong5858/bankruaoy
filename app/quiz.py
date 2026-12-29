@@ -813,6 +813,29 @@ def by_subject(rows: list[dict]) -> list[dict]:
     return out
 
 
+def by_level(rows: list[dict]) -> list[dict]:
+    """
+    จัดแบบฝึกหัดเป็น 2 ชั้น: ระดับชั้น → รายวิชา (ใช้ในหน้าแอดมิน)
+
+    คืน [{level, total, subjects:[{name, icon, color, quizzes}]}] ครบทุกชั้นใน
+    config.LEVELS แม้ชั้นนั้นยังไม่มีชุด (ครูจะได้เห็นว่าชั้นไหนยังว่าง)
+    ชุดที่ใช้ได้หลายชั้น เช่น "อนุบาล 3 - ป.1" จะโผล่ในทุกชั้นที่ครอบคลุม
+    ใช้ level_matches() ตัวเดียวกับฝั่งผู้ปกครอง — ครูเห็นตรงกับที่เด็กเห็น
+    ชุดที่ระดับชั้นอ่านไม่ออกเลยจะไปอยู่แถบ "ไม่ระบุชั้น" ท้ายสุด ไม่หายไปไหน
+    """
+    placed: set[str] = set()
+    out = []
+    for lv in config.LEVELS:
+        got = [q for q in rows if level_matches(q.get("level"), lv)]
+        placed.update(str(q.get("id")) for q in got)
+        out.append({"level": lv, "total": len(got), "subjects": by_subject(got)})
+    rest = [q for q in rows if str(q.get("id")) not in placed]
+    if rest:
+        out.append({"level": "ไม่ระบุชั้น", "total": len(rest),
+                    "subjects": by_subject(rest)})
+    return out
+
+
 def homework_tree(rows: list[dict]) -> list[dict]:
     """
     จัดการบ้านเป็น 2 ชั้น: ระดับชั้น → รายวิชา (ใช้ในหน้าแอดมิน)

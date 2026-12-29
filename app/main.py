@@ -514,7 +514,7 @@ def admin(request: Request, saved: str = "", err: str = ""):
         homework_levels=config.HOMEWORK_LEVELS,
         exams=got["exams"],
         quizzes=got["quizzes"],
-        quiz_subjects=quiz.by_subject(got["quizzes"]),
+        quiz_levels=quiz.by_level(got["quizzes"]),
         subjects=config.SUBJECTS,
         materials=got["materials"],
         announcements=got["announcements"],
